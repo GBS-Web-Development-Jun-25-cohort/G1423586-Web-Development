@@ -248,7 +248,7 @@ textarea { resize: vertical; }
 }
 
 .hero {
-  background: #102e27 url("file:///C:/Users/emanu/OneDrive/Desktop/Discover-Bistrita/media/images/PANORAMA-A.webp") center / cover no-repeat;
+ background: #102e27 url("../media/images/PANORAMA-A.webp") center / cover no-repeat;
 }
 
 .hero-photo {
