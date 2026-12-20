@@ -1,0 +1,564 @@
+@import url("https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap");
+
+:root {
+  --ink: #192e29;
+  --forest: #17483b;
+  --deep: #102e27;
+  --paper: #eaf4ff;
+  --white: #fff;
+  --mint: #e2efe7;
+  --gold: #f6d98e;
+  --muted: #465d55;
+  --line: #aebeb4;
+  --radius: 1rem;
+  font: 100%/1.6 system-ui, sans-serif;
+  color-scheme: light;
+} 
+/* Medieval lettering across the whole website */
+body,
+h1, h2, h3, h4, h5, h6,
+.brand, .eyebrow,
+button, .button, input, select, textarea {
+  font-family: "Uncial Antiqua", Georgia, serif;
+}
+
+/* Medieval-style titles and subtitles */
+h1, h2, h3, .brand, .eyebrow {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+h1, .brand {
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+h2, h3 {
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.25;
+}
+
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+main { flex: 1; }
+.wrap { width: min(calc(100% - 2rem), 72rem); margin-inline: auto; }
+.section { padding-block: clamp(2rem, 6vw, 4.5rem); }
+.prose { max-width: 68ch; }
+.prose h2 { margin-top: 1.5em; }
+
+h1, h2, h3 {
+  margin: 0 0 .5em;
+  font-family: Georgia, serif;
+  line-height: 1.12;
+}
+
+h1 { font-size: clamp(2.3rem, 7vw, 5rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.55rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--forest); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid #a33d00; outline-offset: 4px; }
+
+.skip {
+  position: fixed;
+  z-index: 5;
+  inset: .5rem auto auto .5rem;
+  padding: .6rem 1rem;
+  background: var(--white);
+  transform: translateY(-200%);
+}
+
+.skip:focus { transform: none; }
+
+.site-header, .site-footer { background: var(--deep); color: var(--white); }
+.site-header a, .site-footer a { color: inherit; }
+.site-header a:focus-visible, .site-footer a:focus-visible,
+.hero a:focus-visible { outline-color: var(--gold); }
+
+.header-layout { display: flex; flex-direction: column; gap: .25rem; padding-block: .7rem; }
+
+.brand {
+  align-self: flex-start;
+  padding-block: .3rem;
+  font: bold 1.5rem/1.3 Georgia, serif;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: .25rem; }
+nav a[aria-current="page"], nav a:hover { color: var(--gold); }
+nav a[aria-current="page"] { text-decoration-thickness: .18em; }
+.site-footer { padding-block: 1.3rem; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 29rem;
+  padding-block: clamp(3rem, 9vw, 7rem);
+  color: var(--white);
+  background: var(--deep);
+}
+
+.hero-photo, .hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo { object-fit: cover; object-position: center; }
+.hero::after { content: ""; background: linear-gradient(100deg, #102e27f5, #102e27cc 60%, #102e2780); }
+.hero p:not(.eyebrow) { max-width: 46ch; }
+
+.eyebrow {
+  color: var(--forest);
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow { color: var(--gold); }
+
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .52rem .8rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  background: var(--forest);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover, .button:hover { background: var(--deep); }
+.hero .button { background: var(--gold); color: var(--deep); }
+.hero .button:hover { background: var(--white); }
+.secondary { background: var(--white); color: var(--forest); border-color: var(--forest); }
+.secondary:hover { background: var(--forest); color: var(--white); }
+
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+
+.card, .panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.card { display: flex; flex-direction: column; }
+
+.card-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--mint);
+}
+
+.card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-media img[data-place="church"] { object-position: center 22%; }
+.card-body { display: flex; flex: 1; flex-direction: column; padding: 1.1rem; }
+.card h2 { font-size: 1.45rem; }
+.tag { align-self: flex-start; padding: .12rem .55rem; border-radius: 1rem; background: var(--mint); font-size: .85rem; font-weight: 700; }
+.muted { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+.details { margin-top: .85rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.details p, .error, .muted:last-child { margin-bottom: 0; }
+
+.panel { display: grid; gap: .9rem; padding: 1rem; }
+.filters { align-items: end; }
+.enquiry { max-width: 38rem; }
+.enquiry button { justify-self: start; }
+label { display: block; margin-bottom: .2rem; font-weight: 700; }
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem .6rem;
+  border: 1px solid #60766c;
+  border-radius: .4rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+[aria-invalid="true"] { border: 2px solid #962624; }
+.error { color: #962624; font-weight: 700; }
+.feedback { margin-block: .8rem; font-weight: 700; }
+.feedback:empty { margin: 0; }
+.error:not(:empty) { margin-top: .3rem; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 38rem) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; }
+}
+
+@media (min-width: 64rem) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .header-layout { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+.hero {
+  background: #102e27 url("file:///C:/Users/emanu/OneDrive/Desktop/Discover-Bistrita/media/images/PANORAMA-A.webp") center / cover no-repeat;
+}
+
+.hero-photo {
+  display: none;
+}
+/* Green, brown and brick-red theme */
+:root {
+  --theme-tan: #eadbc5;
+  --theme-cream: #fff5e5;
+  --theme-brown: #422d22;
+  --theme-green: #244b34;
+  --theme-dark-green: #193426;
+  --theme-red: #795238;       /* Warm walnut brown */
+  --theme-dark-red: #533624;  /* Dark chocolate brown */
+  --theme-border: #b79a7e;
+}
+
+body {
+  background: var(--theme-tan);
+  color: var(--theme-brown);
+}
+
+/* Headings, links, and small labels */
+h1, h2, h3 { color: var(--theme-dark-red); }
+a, .eyebrow, .error { color: var(--theme-red); }
+.muted { color: #60483a; }
+.feedback { color: var(--theme-green); }
+
+.tag {
+  background: #e0e9d8;
+  color: var(--theme-green);
+}
+
+/* Header, footer, and active navigation */
+.site-header, .site-footer {
+  background: var(--theme-dark-green);
+  color: var(--theme-cream);
+}
+
+.site-header { border-bottom: 4px solid var(--theme-red); }
+.site-footer { border-top: 4px solid var(--theme-red); }
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  background: var(--theme-red);
+  color: var(--theme-cream);
+}
+
+/* Keep the homepage photo and make its text light */
+.hero, .hero h1, .hero .eyebrow {
+  color: var(--theme-cream);
+}
+
+/* Cream cards with a brick-red edge */
+.card, .panel {
+  background: var(--theme-cream);
+  border-color: var(--theme-border);
+}
+
+.card { border-bottom: 4px solid var(--theme-red); }
+
+/* Green primary buttons and red outlined buttons */
+button, .button {
+  background: var(--theme-green);
+  color: var(--theme-cream);
+}
+
+button:hover, .button:hover {
+  background: var(--theme-dark-green);
+}
+
+button.secondary, .button.secondary {
+  background: transparent;
+  color: var(--theme-red);
+  border-color: var(--theme-red);
+}
+
+button.secondary:hover, .button.secondary:hover,
+.hero .button {
+  background: var(--theme-red);
+  color: var(--theme-cream);
+}
+
+.hero .button:hover { background: var(--theme-dark-red); }
+
+/* Restaurant suggestions */
+.food-stops {
+  margin: .75rem 0 1rem;
+  padding: .8rem 1rem;
+  background: #f3e4d0;
+  border: 0;
+  border-left: 4px solid var(--theme-red);
+  border-radius: .5rem;
+}
+
+.food-stops h3 { color: var(--theme-brown); }
+.food-stops ul { margin: .35rem 0 0; padding-left: 1.2rem; }
+.food-stops a { color: var(--theme-red); font-weight: 700; }
+
+/* Search and contact fields */
+input, select, textarea {
+  background: var(--theme-cream);
+  color: var(--theme-brown);
+  border-color: #80604a;
+}
+
+:focus-visible { outline-color: var(--theme-red); }
+/* Medieval Transylvanian theme — paste at the end of style.css */
+:root {
+  --parchment: #efe0bd;
+  --light-parchment: #fff4dc;
+  --walnut: #39271b;
+  --soft-brown: #624a36;
+  --pine: #263c2d;
+  --deep-pine: #18291f;
+  --brass: #806332;
+  --light-brass: #e6cc91;
+  --frame: #b79b6b;
+}
+
+/* Parchment background and walnut text */
+body {
+  color: var(--walnut);
+  background:
+    radial-gradient(ellipse at top, #fff3d6, transparent 42rem),
+    var(--parchment);
+}
+
+h1, h2, h3 {
+  color: var(--walnut);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 { letter-spacing: -.025em; }
+a, .food-stops a { color: var(--pine); }
+.muted { color: var(--soft-brown); }
+.eyebrow { color: var(--soft-brown); }
+
+/* Green header and footer with double brass borders */
+.site-header, .site-footer {
+  background: var(--deep-pine);
+  color: var(--light-parchment);
+}
+
+.site-header { border-bottom: 5px double var(--light-brass); }
+.site-footer { border-top: 5px double var(--light-brass); }
+.site-header a, .site-footer a { color: inherit; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.brand::before {
+  content: "";
+  width: .65rem;
+  height: .65rem;
+  flex: none;
+  border: 2px solid var(--light-brass);
+  transform: rotate(45deg);
+}
+
+.site-header nav a {
+  border: 1px solid transparent;
+  border-radius: .2rem;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  background: var(--pine);
+  color: var(--light-brass);
+  border-color: var(--frame);
+}
+
+/* Keep your homepage photo and lighten the text over it */
+.hero, .hero h1 { color: var(--light-parchment); }
+.hero .eyebrow { color: var(--light-brass); }
+.hero::before, .hero::after {
+  background: linear-gradient(90deg, #18291ff5, #18291fdb 55%, #18291f80);
+}
+
+/* Framed attraction cards and filter panels */
+.cards { gap: clamp(1rem, 3vw, 2rem); }
+
+.card, .panel {
+  background: var(--light-parchment);
+  border: 3px double var(--frame);
+  border-radius: .45rem;
+  box-shadow: 0 5px 14px #39271b1a;
+}
+
+.card > a:first-child,
+.card .card-media {
+  border-radius: .25rem .25rem 0 0;
+}
+
+.card .card-media {
+  background: #d7c5a1;
+  border-bottom: 3px double var(--frame);
+}
+
+.card-body { padding: clamp(1rem, 3vw, 1.6rem); }
+
+.tag {
+  background: #e3e7d4;
+  color: var(--deep-pine);
+  border: 1px solid #a3ab8b;
+  border-radius: .2rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Green primary buttons and brown outlined buttons */
+button, .button {
+  background: var(--pine);
+  color: var(--light-parchment);
+  border: 1px solid var(--pine);
+  border-radius: .25rem;
+}
+
+button:hover, .button:hover { background: var(--deep-pine); }
+
+button.secondary, .button.secondary {
+  background: transparent;
+  color: var(--walnut);
+  border-color: var(--brass);
+}
+
+button.secondary:hover, .button.secondary:hover {
+  background: var(--walnut);
+  color: var(--light-parchment);
+  border-color: var(--walnut);
+}
+
+.hero .button {
+  background: var(--light-brass);
+  color: var(--walnut);
+  border-color: var(--light-brass);
+}
+
+.hero .button:hover { background: var(--light-parchment); }
+
+/* Restaurant suggestions and About page headings */
+.food-stops {
+  margin: .8rem 0 1rem;
+  padding: .75rem 1rem;
+  background: #ecdfbe;
+  border: 1px solid var(--frame);
+  border-left: 4px solid var(--brass);
+  border-radius: .2rem;
+}
+
+.food-stops h3 { color: var(--walnut); }
+.food-stops ul { margin: .35rem 0 0; padding-left: 1.2rem; }
+
+.prose h2 {
+  padding-bottom: .35rem;
+  border-bottom: 3px double var(--frame);
+}
+
+/* Search and contact forms */
+label { color: var(--walnut); }
+
+input, select, textarea {
+  background: var(--light-parchment);
+  color: var(--walnut);
+  border-color: var(--brass);
+  border-radius: .25rem;
+}
+
+.error { color: var(--walnut); }
+[aria-invalid="true"] { border: 2px dashed var(--walnut); }
+
+:focus-visible { outline-color: var(--pine); }
+.site-header a:focus-visible,
+.site-footer a:focus-visible,
+.hero a:focus-visible { outline-color: var(--light-brass); }
+
+/* Match the frame on the wide Colibița card, if present */
+@media (min-width: 46rem) {
+  [data-list="all"] > .card:nth-child(7):last-child .card-media {
+    border-radius: .25rem 0 0 .25rem;
+    border-bottom: 0;
+    border-right: 3px double var(--frame);
+  }
+}
+/* Easy-to-read text across the whole website */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+button, .button, input, select, textarea {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Medieval lettering for all titles and subtitles */
+h1, h2, h3, h4, h5, h6,
+.brand, .eyebrow {
+  font-family: "Uncial Antiqua", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+
+.eyebrow {
+  text-transform: none;
+  letter-spacing: .04em;
+}
+
+

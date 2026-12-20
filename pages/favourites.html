@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View and manage your saved places for a visit to Bistrița.">
+  <title>My Places | Discover Bistrița</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="index.html">Discover Bistrița</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="favourites.html" aria-current="page">My Places <span data-count>(0)</span></a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap section" tabindex="-1">
+    <p class="eyebrow">Your shortlist</p>
+    <h1>My Places</h1>
+    <p>Save places as you browse, then come back here to plan your visit.</p>
+    <p id="saved-total" class="feedback"></p>
+    <p id="empty" hidden>No places saved yet. Add a favourite from the attractions page.</p>
+    <p><a id="browse" class="button" href="attractions.html">Browse attractions</a></p>
+    <noscript><p>Enable JavaScript to view and manage your saved places.</p></noscript>
+    <div class="cards" data-list="saved"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Discover Bistrița · <a href="about.html#credits">Sources and photo credits</a></div>
+  </footer>
+</body>
+</html>

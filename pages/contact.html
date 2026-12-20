@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the visitor enquiry form for the Discover Bistrița city guide.">
+  <title>Contact | Discover Bistrița</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="index.html">Discover Bistrița</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="favourites.html">My Places <span data-count>(0)</span></a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap section" tabindex="-1">
+    <p class="eyebrow">Visitor enquiries</p>
+    <h1>Contact</h1>
+    <p id="form-note">This demo checks your entries without sending or saving them. All fields are required.</p>
+    <noscript><p>Enable JavaScript to try the enquiry form.</p></noscript>
+<form class="contact-form" id="contact-form" novalidate>
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required minlength="2">
+    <span class="field-error" id="name-error"></span>
+  </div>
+
+  <div class="field">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" required>
+    <span class="field-error" id="email-error"></span>
+  </div>
+
+  <div class="field">
+    <label for="enquiry">Enquiry</label>
+    <textarea id="enquiry" name="enquiry" rows="6" required minlength="10"></textarea>
+    <span class="field-error" id="enquiry-error"></span>
+  </div>
+
+  <button class="button button-dark" type="submit">Check enquiry</button>
+  <p id="form-status" role="status" aria-live="polite"></p>
+</form>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Discover Bistrița · <a href="about.html#credits">Sources and photo credits</a></div>
+  </footer>
+</body>
+</html>

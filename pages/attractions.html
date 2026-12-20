@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find landmarks, museums and cultural stops in Bistrița, plus a day trip to Colibița Lake.">
+  <title>Attractions | Discover Bistrița</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="index.html">Discover Bistrița</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attractions.html" aria-current="page">Attractions</a></li>
+          <li><a href="favourites.html">My Places <span data-count>(0)</span></a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap section" tabindex="-1">
+    <p class="eyebrow">Plan your visit</p>
+    <h1>Attractions</h1>
+    <p>Browse six stops in Bistrița and a day trip to Colibița Lake.</p>
+    <div id="filters" class="filters panel" role="search" aria-label="Find attractions" hidden>
+      <div>
+        <label for="search">Search by name or keyword</label>
+        <input id="search" type="search" placeholder="Try Colibita or medieval">
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <select id="category"><option value="">All categories</option></select>
+      </div>
+      <button id="clear" class="secondary" type="button">Clear filters</button>
+    </div>
+    <p id="results" class="feedback" role="status"></p>
+    <noscript><p>Enable JavaScript to browse and filter attractions.</p></noscript>
+    <div class="cards" data-list="all"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Discover Bistrița · <a href="about.html#credits">Sources and photo credits</a></div>
+  </footer>
+</body>
+</html>
