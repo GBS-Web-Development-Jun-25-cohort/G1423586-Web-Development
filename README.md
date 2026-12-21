@@ -1,6 +1,6 @@
 # Discover Bistrița
 
-A five-page visitor guide to Bistrița, Romania, with six city attractions and a separate day trip to Colibița Lake. Built with HTML, CSS and vanilla JavaScript. No external library or backend is required.
+A five-page visitor guide to Bistrița, Romania, with six city attractions and a separate day trip to Colibița Lake. Built with HTML, CSS and JavaScript. No external library or backend is required.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ The server only serves static files for testing. The enquiry form does not send 
 
 ## Package the photographs
 
-Open **About → Sources and photo credits**. Each file title links to its Wikimedia Commons source and shows the author, licence, and expected local filename. Download the listed photos, choose a web-sized JPG where possible, and save them inside `media/images/` under these names:
+Open 'About → Sources and photo credits'. Each file title links to its Wikimedia Commons source and shows the author, licence, and expected local filename. Download the listed photos, choose a web-sized JPG where possible, and save them inside `media/images/` under these names:
 
 | Place | Local file |
 | --- | --- |
